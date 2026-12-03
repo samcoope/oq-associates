@@ -8,6 +8,7 @@ create table if not exists public.team (
 
 insert into public.team (email) values
   ('sam@oqconsulting.eu'),
+  ('samvcoope@gmail.com'),
   ('dorothy.attema@gmail.com')
 on conflict do nothing;
 
