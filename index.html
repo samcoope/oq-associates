@@ -188,8 +188,9 @@ async function openMine(){
   cur=data?fromRow(data):{...blank(),email:myEmail};from='me';dirty=false;renderForm();
 }
 
-const field=(k,label,type='text',ph='',req=false)=>`<label class="fld"><span class="lab"><span>${label}${req?' <i>*</i>':''}</span></span><input id="f-${k}" data-k="${k}" type="${type}" value="${esc(cur[k])}" placeholder="${esc(ph)}"></label>`;
-const pick=(k,label,opts)=>`<label class="fld"><span class="lab"><span>${label}</span></span><select id="f-${k}" data-k="${k}"><option value="">Choose…</option>${opts.map(o=>`<option${cur[k]===o?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+const AC={firstName:'given-name',familyName:'family-name',phone:'tel',city:'address-level2',web:'url',country:'country-name'};
+const field=(k,label,type='text',ph='',req=false)=>`<label class="fld"><span class="lab"><span>${label}${req?' <i>*</i>':''}</span></span><input id="f-${k}" data-k="${k}" type="${type}" autocomplete="${AC[k]||'off'}" value="${esc(cur[k])}" placeholder="${esc(ph)}"></label>`;
+const pick=(k,label,opts)=>`<label class="fld"><span class="lab"><span>${label}</span></span><select id="f-${k}" data-k="${k}" autocomplete="${AC[k]||'off'}"><option value="">Choose…</option>${opts.map(o=>`<option${cur[k]===o?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
 const seg=(k,label,opts)=>`<div class="fld"><div class="lab"><span>${label}</span></div><div class="seg" data-segk="${k}">${opts.map(o=>`<button type="button" data-v="${esc(o)}" aria-pressed="${cur[k]===o}">${esc(o)}</button>`).join('')}</div></div>`;
 const chips=(k,label,opts,hint,long)=>{const s=new Set(cur[k]||[]);return`<div class="fld" data-group="${k}"><div class="lab"><span>${label}</span><span class="cnt">${s.size?s.size+' selected':''}</span></div>${hint?`<p class="hint">${hint}</p>`:''}${long?`<input type="search" class="filt" placeholder="Type to narrow the list" aria-label="Narrow ${esc(label)}">`:''}<div class="chips${long?' long':''}">${opts.map(o=>`<button type="button" class="chip" data-k="${k}" data-v="${esc(o)}" aria-pressed="${s.has(o)}">${esc(o)}</button>`).join('')}</div></div>`};
 const SECTIONS=[['s-about','About you'],['s-exp','Expertise and skills'],['s-lang','Languages'],['s-where','Where you have worked'],['s-rate','Day rate and availability'],['s-cv','CV and OQ'],['s-priv','Privacy']];
