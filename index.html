@@ -177,7 +177,7 @@ function setTabs(){const inn=!!myEmail;tabMe.hidden=!inn;tabTeam.hidden=!(inn&&c
 function go(v){view=v;leaveWarn=false;setTabs();window.scrollTo(0,0);if(v==='signin')renderSignin();else if(v==='me')openMine();else if(v==='form')renderForm();else openTeam()}
 
 function renderSignin(){
-  hero.textContent='Share your expertise, languages and day rate with OQ, and keep your profile up to date.';
+  hero.textContent='Keep your profile up to date.';
   app.innerHTML=`<div class="gate"><div class="card"><h2>Sign in</h2><p>Enter your email address and we will send you a link to open your profile. There is no password to remember.</p><form class="coderow" id="inForm"><input id="inEmail" type="email" autocomplete="email" placeholder="you@example.org" aria-label="Email address"><button class="btn acc" id="inBtn">Send me a link</button></form><p class="err" id="inErr" hidden></p><p class="note" id="inOk" hidden></p></div><div class="card"><h2>New to OQ's network?</h2><p>Sign in the same way. If you do not have a profile yet, you can create one straight away, and come back to update it whenever things change.</p></div></div>`;
   document.getElementById('inForm').onsubmit=async e=>{e.preventDefault();const em=document.getElementById('inEmail').value.trim().toLowerCase(),er=document.getElementById('inErr'),ok=document.getElementById('inOk'),b=document.getElementById('inBtn');er.hidden=true;ok.hidden=true;if(!okEmail(em)){er.textContent='Please check your email address.';er.hidden=false;return}b.disabled=true;
     const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:PAGE}});b.disabled=false;
