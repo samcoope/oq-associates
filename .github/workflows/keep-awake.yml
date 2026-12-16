@@ -1,0 +1,27 @@
+name: Keep database awake
+
+# Supabase pauses free projects that see little database activity for a week.
+# This asks the database one small question each day. It reads no personal data.
+# It needs the keep_awake function from keep-awake.sql to be in place first.
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query the database
+        env:
+          URL: https://pgkxxqovtjahckstnxmk.supabase.co/rest/v1/rpc/keep_awake
+          # The publishable key, already public in index.html
+          KEY: sb_publishable_Yt9lUQdfgLiaNdJhK0noIQ_qBagcbF6
+        run: |
+          reply=$(curl --fail-with-body -sS --retry 3 --retry-delay 20 -X POST "$URL" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
+          echo "$reply"
+          test "$reply" = "true"
