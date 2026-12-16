@@ -134,7 +134,7 @@ input.ro{background:var(--panel);color:var(--muted)}
   </div>
   <div class="hero">
     <h1>Associate directory<span aria-hidden="true">.</span></h1>
-    <p id="heroText">Share your expertise, languages and day rate with OQ, and keep your profile up to date.</p>
+    <p id="heroText">Keep your profile up to date.</p>
   </div>
   <div class="tabs" role="tablist" id="tabs">
     <button class="tab" role="tab" id="tabMe" aria-selected="true" hidden>My profile</button>
@@ -284,7 +284,6 @@ async function onSession(s){
   const em=s?.user?.email?.toLowerCase()||'';if(em===myEmail)return;myEmail=em;
   if(!em){canTeam=false;profiles=[];go('signin');return}
   const {data}=await sb.rpc('is_team');canTeam=data===true;
-  hero.textContent=canTeam?'OQ’s network of associates in one place: who they are, what they know, where they have worked and what they charge.':'Share your expertise, languages and day rate with OQ, and keep your profile up to date.';
   go(canTeam?'team':'me');
 }
 tabMe.onclick=()=>{if(view!=='me')go('me')};
